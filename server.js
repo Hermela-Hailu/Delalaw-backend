@@ -1,23 +1,16 @@
 const express = require("express");
-const cors = require("cors");
-
 const app = express();
-const PORT = process.env.PORT || 5000;
 
-// middleware
-app.use(cors());
+// Middleware
 app.use(express.json());
 
-// test route
+// Test route
 app.get("/", (req, res) => {
-  res.send("Delalaw backend is running 🚀");
+  res.send("Delalaw Backend is running");
 });
 
-// example API route
-app.get("/api/test", (req, res) => {
-  res.json({ message: "API is working ✅" });
-});
-
+// Server
+const PORT = 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
